@@ -32,14 +32,4 @@ export class App implements OnInit {
     this.Tasks.splice(index, 1);
     this.save();
   }
-  addTask() {
-    if (this.name.trim() != '') {
-      this.Tasks.push({
-        name: this.name,
-        date: this.date,
-      });
-    }
-    this.name = '';
-    this.date = '';
-  }
 }
