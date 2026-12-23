@@ -1,27 +1,24 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { NgModel } from '@angular/forms';
-
-interface Task {
-  name: string;
-  date: string;
-}
+import { Component, OnInit } from '@angular/core';
+import { TaskItem } from './task-item/task-item';
+import { TaskForm } from './task-form/task-form';
+import { Task } from '../task-model';
 
 @Component({
-  imports: [FormsModule],
+  imports: [TaskItem, TaskForm],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App implements OnInit {
   Tasks: Task[] = [];
-  name = '';
-  date = '';
 
   ngOnInit() {
     this.Tasks = JSON.parse(localStorage.getItem('zadania') || '[]');
+  }
+
+  addTask(task: Task) {
+    this.Tasks.push(task);
+    this.save();
   }
 
   save() {

@@ -1,10 +1,13 @@
-<link rel="stylesheet" href="app.css" />
 <div class="bod">
   <h2>Lista zadań</h2>
 
+  <app-task-form (taskAdded)="addTask($event)"></app-task-form>
+
   <div class="list">
     <ul>
-      @for (task of Tasks; track $index) {}
+      @for (task of Tasks; track $index) {
+        <app-task-item [task]="task" (deleteClicked)="remove($index)"></app-task-item>
+      }
     </ul>
   </div>
 </div>

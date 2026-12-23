@@ -1,4 +1,4 @@
 <li>
-  <button id="delete" (click)="remove().emit(#index)">Usuń</button>
-  {{ task.name }} {{ task.date }}
+  <button id="delete" (click)="deleteClicked.emit()">Usuń</button>
+  {{ task().name }} {{ task().date }}
 </li>

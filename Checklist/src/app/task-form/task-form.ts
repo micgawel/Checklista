@@ -1,24 +1,27 @@
 import { Component, output } from '@angular/core';
-import { Task } from '../../task-model';
 import { FormsModule } from '@angular/forms';
+import { Task } from '../../task-model';
 
 @Component({
-  imports: [FormsModule],
   selector: 'app-task-form',
-  styleUrl: './task-form.css',
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './task-form.html',
+  styleUrl: './task-form.css',
 })
 export class TaskForm {
+  name = '';
+  date = '';
   taskAdded = output<Task>();
 
-  addTask() {
-    if (this.name.trim() != '') {
-      this.Tasks.push({
+  add() {
+    if (this.name.trim() !== '') {
+      this.taskAdded.emit({
         name: this.name,
         date: this.date,
       });
+      this.name = '';
+      this.date = '';
     }
-    this.name = '';
-    this.date = '';
   }
 }
